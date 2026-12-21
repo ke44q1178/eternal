@@ -13,7 +13,7 @@
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow-x:hidden;padding-bottom:52px}
 a{color:inherit;text-decoration:none}
 button{cursor:pointer;font-family:inherit}
 ::-webkit-scrollbar{width:10px;height:10px}
@@ -34,6 +34,43 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(240,199,94,.55)}
 .btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2);padding:9px 20px;border-radius:8px;font-weight:700;font-size:.9rem;transition:.2s}
 .btn-ghost:hover{background:rgba(240,199,94,.1)}
+
+/* ---------- DOWNLOAD BADGE (top-right) ---------- */
+#dlBadge{position:fixed;top:76px;right:26px;z-index:250;display:none;align-items:center;gap:12px;
+  background:linear-gradient(135deg,var(--panel),var(--panel2));border:1px solid var(--gold2);border-radius:14px;
+  padding:12px 18px;box-shadow:0 10px 30px rgba(0,0,0,.55);animation:slideIn .35s ease}
+#dlBadge.show{display:flex}
+@keyframes slideIn{from{transform:translateX(120px);opacity:0}}
+#dlBadge .ring{width:26px;height:26px;border-radius:50%;border:3px solid rgba(240,199,94,.25);
+  border-top-color:var(--gold);animation:spin 1s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+#dlBadge .t1{font-weight:800;font-size:.88rem;color:var(--gold)}
+#dlBadge .t2{font-size:.72rem;color:var(--muted)}
+#dlBadge .pct{font-family:'Consolas',monospace;font-size:.78rem;color:var(--cyan)}
+
+/* ---------- DOWNLOAD POPUP ---------- */
+#dlPopBg{position:fixed;inset:0;background:rgba(4,7,14,.85);backdrop-filter:blur(8px);z-index:400;
+  display:none;align-items:center;justify-content:center;padding:20px}
+#dlPopBg.open{display:flex}
+#dlPop{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--gold2);border-radius:22px;
+  width:100%;max-width:460px;padding:44px 36px;text-align:center;position:relative;animation:pop .3s ease}
+@keyframes pop{from{transform:scale(.9);opacity:0}}
+#dlPop .big-ring{width:74px;height:74px;margin:0 auto 22px;border-radius:50%;
+  border:5px solid rgba(240,199,94,.2);border-top-color:var(--gold);animation:spin 1s linear infinite}
+#dlPop h3{font-size:1.35rem;margin-bottom:6px}
+#dlPop .sub{color:var(--muted);font-size:.86rem;margin-bottom:26px}
+#dlPop .bar{height:10px;background:rgba(0,0,0,.4);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-bottom:10px}
+#dlPop .bar>div{height:100%;width:0%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:999px;transition:width .25s}
+#dlPopBarLabel{font-family:'Consolas',monospace;font-size:.78rem;color:var(--cyan);margin-bottom:24px}
+#dlPop .launcher{display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.3);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;text-align:left}
+#dlPop .launcher .ico{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+#dlPop .launcher .n{font-weight:800;font-size:.92rem}
+#dlPop .launcher .m{font-size:.74rem;color:var(--muted);display:flex;gap:10px;margin-top:3px}
+#dlPop .launcher .m b{color:var(--cyan);font-weight:700}
+#dlPop .cancel{margin-top:22px;background:none;border:none;color:var(--muted);font-size:.82rem;font-weight:700}
+#dlPop .cancel:hover{color:var(--red)}
 
 /* ---------- HERO ---------- */
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
@@ -57,20 +94,37 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .stat .v{font-size:1.7rem;font-weight:900;color:var(--gold)}
 .stat .l{font-size:.78rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
 
-/* ---------- TICKER ---------- */
-.ticker-wrap{background:linear-gradient(90deg,#0d1322,#141b30,#0d1322);border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);overflow:hidden;padding:12px 0;position:relative}
+/* ---------- ABOUT / MMORPG ---------- */
+#about{background:var(--bg2)}
+.about-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;max-width:1200px;margin:0 auto}
+.about-card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:18px;padding:28px;transition:.25s}
+.about-card:hover{transform:translateY(-5px);border-color:var(--gold2)}
+.about-card .em{font-size:2.2rem;margin-bottom:14px}
+.about-card h3{color:var(--gold);margin-bottom:10px;font-size:1.05rem}
+.about-card p{color:var(--muted);font-size:.9rem;line-height:1.7}
+.about-intro{max-width:860px;margin:0 auto 52px;text-align:center;color:var(--muted);font-size:1.02rem;line-height:1.9}
+.about-intro b{color:var(--text)}
+.about-intro .hl{color:var(--gold);font-weight:700}
+
+/* ---------- TICKER (fixed bottom) ---------- */
+.ticker-wrap{position:fixed;left:0;right:0;bottom:0;z-index:150;height:46px;
+  background:linear-gradient(90deg,#0b101f,#16203a,#0b101f);border-top:1px solid var(--border);
+  overflow:hidden;display:flex;align-items:center}
 .ticker-label{position:absolute;left:0;top:0;bottom:0;z-index:5;background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#1a1205;font-weight:900;font-size:.75rem;letter-spacing:2px;display:flex;align-items:center;padding:0 18px}
-.ticker{display:flex;gap:44px;white-space:nowrap;animation:scroll 38s linear infinite;padding-left:160px}
+  color:#1a1205;font-weight:900;font-size:.72rem;letter-spacing:2px;display:flex;align-items:center;padding:0 16px;gap:6px}
+.ticker-label .live-dot{width:8px;height:8px;border-radius:50%;background:#dc2626;box-shadow:0 0 8px #dc2626;animation:pulse 1.2s infinite}
+.ticker{display:flex;gap:56px;white-space:nowrap;animation:scroll 42s linear infinite;padding-left:190px;will-change:transform}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.tx{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
-.tx .coin{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
-  font-size:.6rem;font-weight:900;color:#fff}
-.tx .amt{color:var(--green);font-weight:700;font-family:'Consolas',monospace}
-.tx .item{color:var(--muted)}
-.tx .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.4s infinite}
+.tx{display:inline-flex;align-items:center;gap:9px;font-size:.8rem}
+.tx .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.4s infinite;flex-shrink:0}
 @keyframes pulse{50%{opacity:.3}}
+.tx .net{display:inline-flex;align-items:center;gap:5px;font-weight:800;font-size:.72rem;padding:3px 9px;border-radius:999px;
+  border:1px solid var(--border);background:rgba(0,0,0,.35)}
+.tx .net svg{width:13px;height:13px;border-radius:50%}
+.tx .amt{color:var(--green);font-weight:700;font-family:'Consolas',monospace}
+.tx .cur{color:var(--gold);font-weight:800}
+.tx .wallet{font-family:'Consolas',monospace;color:var(--muted);font-size:.74rem}
+.tx .wallet b{color:var(--cyan)}
 
 /* ---------- SECTIONS ---------- */
 section{padding:90px 6vw}
@@ -80,7 +134,7 @@ section{padding:90px 6vw}
 .sec-head p{color:var(--muted);margin-top:10px}
 
 /* ---------- MARKET ---------- */
-#market{background:var(--bg2)}
+#market{background:var(--bg)}
 .market-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
 .market-tools input,.market-tools select{background:var(--panel);border:1px solid var(--border);color:var(--text);
   padding:11px 16px;border-radius:9px;font-size:.92rem;outline:none}
@@ -108,7 +162,7 @@ section{padding:90px 6vw}
 .market-foot{text-align:center;margin-top:40px;color:var(--muted);font-size:.9rem}
 
 /* ---------- DOWNLOAD ---------- */
-#download{background:radial-gradient(ellipse at 50% 0%,rgba(240,199,94,.07),transparent 60%),var(--bg)}
+#download{background:radial-gradient(ellipse at 50% 0%,rgba(240,199,94,.07),transparent 60%),var(--bg2)}
 .dl-box{max-width:760px;margin:0 auto;background:linear-gradient(160deg,var(--panel),var(--panel2));
   border:1px solid var(--border);border-radius:22px;padding:48px;text-align:center}
 .dl-box .os{font-size:3rem}
@@ -128,7 +182,6 @@ section{padding:90px 6vw}
 .modal-bg.open{display:flex}
 .modal{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--gold2);border-radius:20px;
   width:100%;max-width:420px;padding:36px;position:relative;animation:pop .25s ease}
-@keyframes pop{from{transform:scale(.92);opacity:0}}
 .modal .close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:1.3rem}
 .modal .close:hover{color:var(--gold)}
 .modal h3{text-align:center;font-size:1.4rem;margin-bottom:4px}
@@ -149,14 +202,14 @@ section{padding:90px 6vw}
 .user-chip button{background:none;border:none;color:var(--red);font-weight:700;font-size:.78rem}
 
 /* ---------- TOAST ---------- */
-#toast{position:fixed;bottom:26px;right:26px;z-index:300;background:linear-gradient(135deg,var(--gold),var(--gold2));
+#toast{position:fixed;bottom:66px;right:26px;z-index:300;background:linear-gradient(135deg,var(--gold),var(--gold2));
   color:#1a1205;font-weight:800;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);
-  transform:translateY(120px);transition:.35s;max-width:320px;font-size:.9rem}
+  transform:translateY(160px);transition:.35s;max-width:320px;font-size:.9rem}
 #toast.show{transform:translateY(0)}
 
 footer{border-top:1px solid var(--border);padding:40px 6vw;text-align:center;color:var(--muted);font-size:.85rem}
 footer .logo{justify-content:center;margin-bottom:12px}
-@media(max-width:720px){.nav-links a:not(.keep){display:none}.hero{padding-top:120px}}
+@media(max-width:720px){.nav-links a:not(.keep){display:none}.hero{padding-top:120px}#dlBadge{right:12px;top:70px}}
 </style>
 <base target="_blank">
 </head>
@@ -168,8 +221,9 @@ footer .logo{justify-content:center;margin-bottom:12px}
     <svg class="gem" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 8L12 22L3 8L12 2Z" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c75e"/><stop offset="1" stop-color="#c9973b"/></linearGradient></defs></svg>
     ETERNAL <span>LANDS</span>
   </a>
-  <div class="nav-links">
-    <a href="marketplace.html">Marketplace</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#about">The Game</a>
+    <a href="#market">Marketplace</a>
     <a href="#download">Download</a>
     <a href="#" onclick="openModal('login');return false;">Login</a>
     <a href="#" onclick="openModal('register');return false;">Register</a>
@@ -177,13 +231,43 @@ footer .logo{justify-content:center;margin-bottom:12px}
   </div>
 </nav>
 
+<!-- DOWNLOAD BADGE (top-right) -->
+<div id="dlBadge">
+  <div class="ring"></div>
+  <div>
+    <div class="t1">Downloading…</div>
+    <div class="t2">Eternal Lands Launcher</div>
+    <div class="pct" id="dlBadgePct">0%</div>
+  </div>
+</div>
+
+<!-- DOWNLOAD POPUP (center) -->
+<div id="dlPopBg">
+  <div id="dlPop">
+    <div class="big-ring"></div>
+    <h3>Preparing your download</h3>
+    <div class="sub">Connecting to the Eternal Lands servers…</div>
+    <div class="bar"><div id="dlPopBar"></div></div>
+    <div id="dlPopBarLabel">0%</div>
+    <div class="launcher">
+      <div class="ico">⬇</div>
+      <div>
+        <div class="n">Eternal Lands Launcher</div>
+        <div class="m"><b>2 MB</b> <span>·</span> <b>Windows</b> <span>·</span> Official Client</div>
+      </div>
+    </div>
+    <button class="cancel" onclick="cancelDownload()">Cancel download</button>
+  </div>
+</div>
+
 <!-- HERO -->
 <header class="hero">
   <div class="badge">The MMORPG Marketplace Revolution</div>
   <h1>OWN YOUR LEGEND.<br>TRADE YOUR DESTINY.</h1>
-  <p>Enter a vast open world where every sword, pet and parcel of land is a true digital asset.
-     Explore, battle, craft and trade on the player-driven marketplace of Eternal Lands.</p>
-  <div class="hero-btns">
+  <p>Eternal Lands is a free-to-play <b style="color:var(--text)">massively multiplayer online role-playing game (MMORPG)</b>
+     set in a vast, persistent open world. Create your hero, forge alliances, battle epic bosses, master professions,
+     conquer territories with your guild — and trade every sword, pet and parcel of land on a real player-driven marketplace.</p>
+  <div class="hero-btns" id="heroBtns">
     <button class="btn-gold" onclick="openModal('register')">Create Free Account</button>
     <a class="btn-ghost" href="#download">Download for Windows</a>
   </div>
@@ -195,11 +279,57 @@ footer .logo{justify-content:center;margin-bottom:12px}
   </div>
 </header>
 
-<!-- LIVE TRANSACTION TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-label">🔴 LIVE</div>
-  <div class="ticker" id="ticker"></div>
-</div>
+<!-- ABOUT / WHAT IS THE MMORPG -->
+<section id="about">
+  <div class="sec-head">
+    <h2>What is <em>Eternal Lands?</em></h2>
+    <p>A true MMORPG experience — living world, deep progression and a real economy.</p>
+  </div>
+  <div class="about-intro">
+    <b>Eternal Lands</b> is a <span class="hl">massively multiplayer online role-playing game</span> where thousands of
+    players share a single, persistent world in real time. Unlike offline RPGs, every merchant you haggle with, every
+    dungeon party you join and every war over territory happens with real people around the globe. Your character never
+    sleeps: the economy keeps moving, guilds keep conquering and the world keeps evolving — with or without you.
+  </div>
+  <div class="about-grid">
+    <div class="about-card">
+      <div class="em">🌍</div>
+      <h3>Persistent Open World</h3>
+      <p>Explore a seamless, ever-online continent with dynamic weather, day/night cycles, living cities and hidden
+         regions — all shared simultaneously by thousands of players.</p>
+    </div>
+    <div class="about-card">
+      <div class="em">⚔️</div>
+      <h3>Classes, Combat &amp; Raids</h3>
+      <p>Choose from multiple classes and skill trees. Fight solo, join dungeon parties or rally up to 40 players
+         for epic world bosses and faction wars.</p>
+    </div>
+    <div class="about-card">
+      <div class="em">🏰</div>
+      <h3>Guilds &amp; Territory Wars</h3>
+      <p>Found or join a guild, claim castles and fight weekly sieges. Victorious guilds control territories, collect
+         taxes and shape the political map of the server.</p>
+    </div>
+    <div class="about-card">
+      <div class="em">🛠️</div>
+      <h3>Professions &amp; Crafting</h3>
+      <p>Master blacksmithing, alchemy, enchanting, mining and more. Every crafted weapon, potion and mount can be
+         sold to other players on the marketplace.</p>
+    </div>
+    <div class="about-card">
+      <div class="em">🐉</div>
+      <h3>Pets, Mounts &amp; Companions</h3>
+      <p>Tame and collect dozens of pets and mounts that grow with you. Rare companions are prized assets that can
+         be traded, bred and sold.</p>
+    </div>
+    <div class="about-card">
+      <div class="em">💰</div>
+      <h3>Real Player-Driven Economy</h3>
+      <p>Prices are set by players, for players. Buy low, sell high, speculate on rare items and build your fortune in
+         a marketplace with over $3 billion USD in total market value.</p>
+    </div>
+  </div>
+</section>
 
 <!-- MARKETPLACE -->
 <section id="market">
@@ -239,7 +369,7 @@ footer .logo{justify-content:center;margin-bottom:12px}
     <div class="dl-meta">
       <span>⬇ 4.2M downloads</span><span>💾 2.4 GB</span><span>✅ Verified &amp; Safe</span><span>🌐 EN / PT / ES</span>
     </div>
-    <button class="btn-gold" style="font-size:1.05rem;padding:15px 40px" onclick="fakeDownload()">⬇ Download for Windows</button>
+    <button class="btn-gold" style="font-size:1.05rem;padding:15px 40px" id="dlBtn" onclick="startDownload()">⬇ Download for Windows</button>
     <div class="req">
       <h4>System Requirements</h4>
       <table>
@@ -274,6 +404,12 @@ footer .logo{justify-content:center;margin-bottom:12px}
 </div>
 
 <div id="toast"></div>
+
+<!-- LIVE TRANSACTION TICKER (fixed bottom) -->
+<div class="ticker-wrap">
+  <div class="ticker-label"><span class="live-dot"></span> LIVE TRADES</div>
+  <div class="ticker" id="ticker"></div>
+</div>
 
 <footer>
   <div class="logo"><svg class="gem" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2L21 8L12 22L3 8L12 2Z" fill="#c9973b"/></svg>ETERNAL <span>LANDS</span></div>
@@ -312,17 +448,16 @@ let ITEMS = [];
 let id = 0;
 for(const cat in NAMES){
   NAMES[cat].forEach(name=>{
-    // weighted rarity: higher index rarer
     const r = rnd();
     let ri = r<0.42?0 : r<0.68?1 : r<0.87?2 : r<0.97?3 : 4;
     const [rarity,mult] = RARITIES[ri];
-    const base = 4 + rnd()*95;                 // $4 – $99 base
+    const base = 4 + rnd()*95;
     const price = Math.max(1.5, +(base*mult*(0.85+rnd()*0.4)).toFixed(2));
     ITEMS.push({id:id++, name, cat, rarity, price, pop:Math.round(rnd()*10000)});
   });
 }
 
-/* =================== SVG ICONS (inline, no external deps) =================== */
+/* =================== SVG ICONS =================== */
 function iconSVG(shape, color, seed){
   const g = "g"+seed;
   const shapes = {
@@ -348,7 +483,7 @@ function renderMarket(){
   const cat = catSel.value, rar = document.getElementById('rFilter').value;
   const sort = document.getElementById('sort').value;
   let list = ITEMS.filter(i=> i.name.toLowerCase().includes(q) && (!cat||i.cat===cat) && (!rar||i.rarity===rar));
-  list = list.filter(i=> i.id % 5 === 0); // featured selection (20% of catalog)
+  list = list.filter(i=> i.id % 5 === 0);
   if(sort==='asc') list.sort((a,b)=>a.price-b.price);
   else if(sort==='desc') list.sort((a,b)=>b.price-a.price);
   else list.sort((a,b)=>b.pop-a.pop);
@@ -363,25 +498,43 @@ function renderMarket(){
       <button class="buy" onclick="buyItem('${i.name.replace(/'/g,"\\'")}',${i.price})">Buy Now</button>
     </div>`).join('');
   document.getElementById('countLabel').innerHTML =
-    `Showing ${list.length} featured items · Full catalog: <b style="color:var(--gold)">${ITEMS.length}</b> items · Total market value: $3,000,000,000+ USD<br><br>
-     <a class="btn-gold" style="display:inline-block;padding:13px 34px;font-size:1rem" href="marketplace.html">Enter Full Marketplace \u2192</a>`;
+    `Showing ${list.length} featured items · Full catalog: <b style="color:var(--gold)">${ITEMS.length}</b> items · Total market value: $3,000,000,000+ USD`;
 }
 renderMarket();
 
-/* =================== LIVE TRANSACTIONS TICKER =================== */
-const COINS = [
-  ["BTC","#f7931a"],["ETH","#627eea"],["USDT","#26a17b"],["SOL","#9945ff"],
-  ["BNB","#f0b90b"],["XRP","#25a4e8"],["DOGE","#c2a633"],["ADA","#0d61a9"],["LTC","#bfbbbb"]
+/* =================== NETWORKS / CRYPTO TICKER =================== */
+const NETWORKS = [
+  {sym:"BTC",  name:"Bitcoin",  color:"#f7931a", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f7931a"/><path d="M15.5 8.5c-.5-1.3-1.7-1.6-3-1.5V5h-1.4v2h-1.1V5H8.6v2H6.5v9.6h2.1V18h1.4v-1.4h1.1V18h1.4v-1.5c2.3.1 4-.7 4.2-2.8.2-1.5-.6-2.3-1.8-2.6 1-.3 1.6-1.1 1.6-2.6zm-2 5.6c0 1.2-1 1.7-2.6 1.6v-3.3c1.6-.1 2.6.5 2.6 1.7zm-.5-4.7c0 1.1-.9 1.5-2.1 1.5V8c1.2 0 2.1.4 2.1 1.4z" fill="#fff"/></svg>`},
+  {sym:"ETH",  name:"Ethereum", color:"#627eea", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#627eea"/><path d="M12 3v6.2l5.2 2.3zM12 3L6.8 11.5 12 9.2zM12 15.4V21l5.2-7.2zM12 21v-5.6L6.8 13.8z" fill="#fff" opacity=".9"/><path d="M12 14.4l5.2-3-5.2 6.6zM12 14.4l-5.2-3 5.2 6.6z" fill="#fff" opacity=".6"/></svg>`},
+  {sym:"USDT", name:"Tron",     color:"#26a17b", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#26a17b"/><path d="M13.2 12.9v-.01c-.1.01-1 .06-2 .06s-1.9-.06-2-.07v-.01c-3.9-.17-6.8-.85-6.8-1.66s2.9-1.5 6.8-1.67V10c0 .07.9.13 2 .13s2-.06 2-.13V9.56c3.9.17 6.8.85 6.8 1.66s-2.9 1.5-6.8 1.68zm0-3.67v-1.6h5.4V4.7H5.4v2.93h5.4v1.6c-4.4.2-7.7 1.08-7.7 2.14s3.3 1.93 7.7 2.13v5.14h2.4v-5.14c4.4-.2 7.7-1.08 7.7-2.14s-3.3-1.94-7.7-2.13z" fill="#fff"/></svg>`},
+  {sym:"SOL",  name:"Solana",   color:"#9945ff", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#9945ff"/><path d="M7 8h9.5l-2.3-2.3 1-1L19.6 9 15.2 13.3l-1-1L16.5 10H7zm0 5.5h9.5l-2.3-2.3 1-1 4.4 4.3-4.4 4.3-1-1 2.3-2.3H7zM7 19h9.5l-2.3-2.3 1-1 4.4 4.3-2.3 2.3H7z" fill="#fff" transform="scale(.75) translate(4 4)"/></svg>`},
+  {sym:"BNB",  name:"BNB Chain",color:"#f0b90b", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#f0b90b"/><path d="M9 10.4L12 7.4l3 3 1.8-1.8L12 3.8 7.2 8.6zM6.5 12l1.8-1.8L10.1 12 8.3 13.8zm5.5 5.2L9.5 14.2l-1.8 1.8 4.8 4.8 4.8-4.8-1.8-1.8zM13.9 12l1.8-1.8L17.5 12l-1.8 1.8zM12 13.9l-1.8-1.9L12 10.1l1.8 1.9z" fill="#1a1205"/></svg>`},
+  {sym:"XRP",  name:"Ripple",   color:"#25a4e8", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25a4e8"/><path d="M7 6h1.7l3.3 3.4L15.3 6H17l-4.5 4.7L17 15.4h-1.7L12 12l-3.3 3.4H7l4.5-4.7z" fill="#fff"/></svg>`},
+  {sym:"ADA",  name:"Cardano",  color:"#0d61a9", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#0d61a9"/><circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.4"/><circle cx="12" cy="4.6" r="1.5" fill="#fff"/><circle cx="12" cy="19.4" r="1.5" fill="#fff"/><circle cx="6.2" cy="8.2" r="1.5" fill="#fff"/><circle cx="17.8" cy="15.8" r="1.5" fill="#fff"/><circle cx="6.2" cy="15.8" r="1.5" fill="#fff"/><circle cx="17.8" cy="8.2" r="1.5" fill="#fff"/></svg>`},
+  {sym:"DOGE", name:"Dogecoin", color:"#c2a633", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#c2a633"/><path d="M8 6h3v3h3.2c2.4 0 4.3 1.5 4.3 3.5s-1.9 3.5-4.3 3.5H11v2.5H8zm3 5.3v2.4h2.9c.8 0 1.4-.5 1.4-1.2s-.6-1.2-1.4-1.2z" fill="#fff"/></svg>`},
+  {sym:"LTC",  name:"Litecoin", color:"#bfbbbb", logo:`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#345d9d"/><path d="M10.7 14.2L13.4 6h-2.1l-2 6.6-1.4-.4-.3 1.7 1.4.4-.9 3.2h8.6l.5-2H10.4l.9-3.2 1.5.4.3-1.7z" fill="#fff" transform="translate(1.5 1)"/></svg>`}
 ];
+function walletTail(){
+  let t = '';
+  for(let i=0;i<5;i++) t += '0123456789abcdef'[Math.floor(Math.random()*16)];
+  return t;
+}
 function makeTx(){
   const it = ITEMS[Math.floor(Math.random()*ITEMS.length)];
-  const [sym,col] = COINS[Math.floor(Math.random()*COINS.length)];
+  const net = NETWORKS[Math.floor(Math.random()*NETWORKS.length)];
   const amt = (it.price*(0.9+Math.random()*0.2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-  return `<span class="tx"><span class="dot"></span><span class="coin" style="background:${col}">${sym}</span><span class="amt">${amt}</span><span class="item">${it.name}</span></span>`;
+  return `<span class="tx">
+    <span class="dot"></span>
+    <span class="net">${net.logo}${net.sym}</span>
+    <span class="amt">${amt}</span>
+    <span class="cur">${net.name}</span>
+    <span class="wallet">0x…<b>${walletTail()}</b></span>
+  </span>`;
 }
 const ticker = document.getElementById('ticker');
-ticker.innerHTML = Array.from({length:18},makeTx).join('');
-setInterval(()=>{ ticker.innerHTML = Array.from({length:18},makeTx).join(''); }, 30000);
+function fillTicker(){ ticker.innerHTML = Array.from({length:14},makeTx).join(''); }
+fillTicker();
+setInterval(fillTicker, 30000);
 
 /* fake live player counter */
 let players = 48213;
@@ -417,13 +570,13 @@ function handleAuth(e){
     localStorage.setItem('el_session', u);
     msg.className='form-msg ok'; msg.textContent='Account created! Welcome, '+u+'.';
     toast('✅ Account created — welcome, '+u+'!');
-    setTimeout(()=>{ closeModal(); paintAuth(); }, 900);
+    setTimeout(()=>{ closeModal(); paintAuth(); document.getElementById('download').scrollIntoView({behavior:'smooth'}); }, 900);
   } else {
     if(users[u] && users[u]===p){
       localStorage.setItem('el_session', u);
       msg.className='form-msg ok'; msg.textContent='Signed in successfully!';
       toast('⚔️ Welcome back, '+u+'!');
-      setTimeout(()=>{ closeModal(); paintAuth(); }, 700);
+      setTimeout(()=>{ closeModal(); paintAuth(); document.getElementById('download').scrollIntoView({behavior:'smooth'}); }, 700);
     } else { msg.className='form-msg err'; msg.textContent='Invalid username or password.'; }
   }
   return false;
@@ -431,16 +584,30 @@ function handleAuth(e){
 function logout(){ localStorage.removeItem('el_session'); paintAuth(); toast('Signed out. See you soon!'); }
 function paintAuth(){
   const s = localStorage.getItem('el_session');
-  const links = document.querySelector('.nav-links');
+  const links = document.getElementById('navLinks');
   if(s){
+    // LOGGED IN: only show Download options
     links.innerHTML = `
+      <a href="#download">⬇ Download</a>
+      <button class="btn-gold keep" onclick="document.getElementById('download').scrollIntoView({behavior:'smooth'})">⬇ Download the Game</button>
+      <span class="user-chip">👤 ${s} <button onclick="logout()">Logout</button></span>`;
+    document.getElementById('heroBtns').innerHTML =
+      `<a class="btn-gold" style="font-size:1.05rem;padding:15px 40px" href="#download">⬇ Download Eternal Lands — it's free!</a>`;
+  } else {
+    links.innerHTML = `
+      <a href="#about">The Game</a>
       <a href="#market">Marketplace</a>
       <a href="#download">Download</a>
-      <span class="user-chip">👤 ${s} <button onclick="logout()">Logout</button></span>`;
+      <a href="#" onclick="openModal('login');return false;">Login</a>
+      <a href="#" onclick="openModal('register');return false;">Register</a>
+      <button class="btn-gold keep" onclick="openModal('register')">Play Free</button>`;
+    document.getElementById('heroBtns').innerHTML = `
+      <button class="btn-gold" onclick="openModal('register')">Create Free Account</button>
+      <a class="btn-ghost" href="#download">Download for Windows</a>`;
   }
 }
 
-/* =================== TOAST / BUY / DOWNLOAD =================== */
+/* =================== TOAST / BUY =================== */
 let toastT;
 function toast(t){
   const el = document.getElementById('toast');
@@ -452,7 +619,52 @@ function buyItem(name, price){
   if(!s){ toast('🔒 Please login to purchase items.'); openModal('login'); return; }
   toast(`🛒 Purchased "${name}" for $${price.toFixed(2)} — added to ${s}'s inventory!`);
 }
-function fakeDownload(){ toast('⬇ Download started: EternalLands-Setup-v2.8.1.exe (2.4 GB)'); }
+
+/* =================== DOWNLOAD (robust) =================== */
+const DOWNLOAD_URL = 'https://eternallands.com/baixar.php';
+let dlTimer = null, dlProgress = 0;
+
+function startDownload(){
+  // Center popup
+  document.getElementById('dlPopBg').classList.add('open');
+  // Top-right badge
+  document.getElementById('dlBadge').classList.add('show');
+  dlProgress = 0;
+  updateDlUI();
+  // Kick off the real download
+  const a = document.createElement('a');
+  a.href = DOWNLOAD_URL;
+  a.download = '';
+  document.body.appendChild(a); a.click(); a.remove();
+  // Fake progress simulation (2MB launcher is quick)
+  clearInterval(dlTimer);
+  dlTimer = setInterval(()=>{
+    dlProgress += Math.random()*18 + 6;
+    if(dlProgress >= 100){
+      dlProgress = 100;
+      updateDlUI();
+      clearInterval(dlTimer);
+      document.getElementById('dlPopBg').classList.remove('open');
+      toast('✅ Eternal Lands Launcher downloaded! Run it to install the game.');
+      setTimeout(()=>document.getElementById('dlBadge').classList.remove('show'), 2500);
+    } else {
+      updateDlUI();
+    }
+  }, 350);
+}
+function updateDlUI(){
+  const pct = Math.floor(dlProgress) + '%';
+  document.getElementById('dlPopBar').style.width = pct;
+  document.getElementById('dlPopBarLabel').textContent = pct + ' — Connecting to server…';
+  document.getElementById('dlBadgePct').textContent = pct;
+}
+function cancelDownload(){
+  clearInterval(dlTimer);
+  document.getElementById('dlPopBg').classList.remove('open');
+  document.getElementById('dlBadge').classList.remove('show');
+  toast('Download canceled.');
+}
+document.getElementById('dlPopBg').addEventListener('click', e=>{ if(e.target.id==='dlPopBg') cancelDownload(); });
 
 paintAuth();
 </script>
