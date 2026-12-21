@@ -1,323 +1,457 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Eternal Lands — Enter the World</title>
+<title>Eternal Lands — MMORPG Marketplace</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap');
-
-:root {
-  --gold: #d6ad63;
-  --dark: #090c0d;
-  --cream: #e9dfc9;
+:root{
+  --bg:#0a0e1a; --bg2:#0f1526; --panel:#141b30; --panel2:#1a2340;
+  --gold:#f0c75e; --gold2:#c9973b; --cyan:#4fd8ff; --violet:#a78bfa;
+  --green:#34d399; --red:#f87171; --text:#e6ebf5; --muted:#8b96b0;
+  --border:rgba(240,199,94,.18);
 }
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',Arial,Helvetica,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--gold2);border-radius:6px}
 
-* { margin:0; padding:0; box-sizing:border-box; }
+/* ---------- NAV ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 32px;background:rgba(10,14,26,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.25rem;letter-spacing:1px}
+.logo .gem{width:34px;height:34px;filter:drop-shadow(0 0 8px rgba(240,199,94,.7))}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{color:var(--muted);font-size:.92rem;font-weight:600;transition:.2s}
+.nav-links a:hover{color:var(--gold)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;border:none;padding:10px 22px;
+  border-radius:8px;font-weight:800;font-size:.9rem;letter-spacing:.4px;transition:.2s;box-shadow:0 4px 18px rgba(240,199,94,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(240,199,94,.55)}
+.btn-ghost{background:transparent;color:var(--gold);border:1px solid var(--gold2);padding:9px 20px;border-radius:8px;font-weight:700;font-size:.9rem;transition:.2s}
+.btn-ghost:hover{background:rgba(240,199,94,.1)}
 
-html { scroll-behavior:smooth; }
+/* ---------- HERO ---------- */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:140px 24px 80px;position:relative;
+  background:radial-gradient(ellipse at 50% -20%,rgba(79,216,255,.12),transparent 60%),
+             radial-gradient(ellipse at 80% 100%,rgba(167,139,250,.10),transparent 55%),var(--bg)}
+.hero::before{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(1px 1px at 20% 30%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 60% 70%,rgba(255,255,255,.4),transparent),
+    radial-gradient(2px 2px at 80% 20%,rgba(240,199,94,.5),transparent),
+    radial-gradient(1px 1px at 40% 80%,rgba(79,216,255,.5),transparent),
+    radial-gradient(1px 1px at 90% 60%,rgba(255,255,255,.3),transparent);pointer-events:none}
+.hero .badge{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:7px 18px;font-size:.78rem;
+  letter-spacing:3px;color:var(--gold);background:rgba(240,199,94,.06);margin-bottom:26px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:900;line-height:1.08;max-width:900px;
+  background:linear-gradient(180deg,#fff 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:22px auto 34px;font-size:1.08rem;line-height:1.7}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.stats{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;margin-top:56px}
+.stat{background:rgba(20,27,48,.7);border:1px solid var(--border);border-radius:14px;padding:18px 30px;min-width:200px}
+.stat .v{font-size:1.7rem;font-weight:900;color:var(--gold)}
+.stat .l{font-size:.78rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px}
 
-body {
-  background:var(--dark);
-  color:var(--cream);
-  font-family:'Roboto',sans-serif;
-}
+/* ---------- TICKER ---------- */
+.ticker-wrap{background:linear-gradient(90deg,#0d1322,#141b30,#0d1322);border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);overflow:hidden;padding:12px 0;position:relative}
+.ticker-label{position:absolute;left:0;top:0;bottom:0;z-index:5;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a1205;font-weight:900;font-size:.75rem;letter-spacing:2px;display:flex;align-items:center;padding:0 18px}
+.ticker{display:flex;gap:44px;white-space:nowrap;animation:scroll 38s linear infinite;padding-left:160px}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.tx{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
+.tx .coin{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:900;color:#fff}
+.tx .amt{color:var(--green);font-weight:700;font-family:'Consolas',monospace}
+.tx .item{color:var(--muted)}
+.tx .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 6px var(--green);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
 
-header {
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  padding:25px 8%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  z-index:10;
-  border-bottom:1px solid #ffffff20;
-}
+/* ---------- SECTIONS ---------- */
+section{padding:90px 6vw}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2{font-size:2.2rem;font-weight:900}
+.sec-head h2 em{color:var(--gold);font-style:normal}
+.sec-head p{color:var(--muted);margin-top:10px}
 
-.logo {
-  font-family:'Cinzel',serif;
-  font-size:23px;
-  color:var(--gold);
-  letter-spacing:3px;
-  font-weight:700;
-}
+/* ---------- MARKET ---------- */
+#market{background:var(--bg2)}
+.market-tools{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.market-tools input,.market-tools select{background:var(--panel);border:1px solid var(--border);color:var(--text);
+  padding:11px 16px;border-radius:9px;font-size:.92rem;outline:none}
+.market-tools input{width:280px}
+.market-tools input:focus,.market-tools select:focus{border-color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:20px;max-width:1400px;margin:0 auto}
+.card{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--border);border-radius:16px;
+  padding:18px;transition:.25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-6px);border-color:var(--gold2);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.card .rarity{position:absolute;top:12px;right:12px;font-size:.62rem;font-weight:900;letter-spacing:1px;
+  padding:4px 9px;border-radius:999px;text-transform:uppercase}
+.r-Common{background:rgba(139,150,176,.15);color:var(--muted)}
+.r-Uncommon{background:rgba(52,211,153,.15);color:var(--green)}
+.r-Rare{background:rgba(79,216,255,.15);color:var(--cyan)}
+.r-Epic{background:rgba(167,139,250,.18);color:var(--violet)}
+.r-Legendary{background:rgba(240,199,94,.18);color:var(--gold)}
+.card .icon{width:96px;height:96px;margin:8px auto 12px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.6))}
+.card h3{font-size:.98rem;text-align:center;font-weight:700}
+.card .cat{text-align:center;font-size:.72rem;color:var(--muted);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+.card .price{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:14px;font-weight:900;font-size:1.05rem;color:var(--gold)}
+.card .price svg{width:15px;height:15px}
+.card .buy{width:100%;margin-top:12px;padding:9px;border:none;border-radius:8px;font-weight:800;font-size:.82rem;
+  background:rgba(240,199,94,.1);color:var(--gold);border:1px solid var(--border);transition:.2s}
+.card .buy:hover{background:var(--gold);color:#1a1205}
+.market-foot{text-align:center;margin-top:40px;color:var(--muted);font-size:.9rem}
 
-nav { display:flex; gap:35px; }
+/* ---------- DOWNLOAD ---------- */
+#download{background:radial-gradient(ellipse at 50% 0%,rgba(240,199,94,.07),transparent 60%),var(--bg)}
+.dl-box{max-width:760px;margin:0 auto;background:linear-gradient(160deg,var(--panel),var(--panel2));
+  border:1px solid var(--border);border-radius:22px;padding:48px;text-align:center}
+.dl-box .os{font-size:3rem}
+.dl-box h3{font-size:1.5rem;margin:14px 0 6px}
+.dl-box p{color:var(--muted);margin-bottom:26px}
+.dl-meta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:30px}
+.dl-meta span{background:rgba(0,0,0,.3);border:1px solid var(--border);padding:8px 16px;border-radius:999px;font-size:.8rem;color:var(--muted)}
+.req{max-width:600px;margin:34px auto 0;text-align:left}
+.req h4{color:var(--gold);margin-bottom:12px;font-size:.85rem;letter-spacing:2px;text-transform:uppercase}
+.req table{width:100%;border-collapse:collapse;font-size:.88rem}
+.req td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.06)}
+.req td:last-child{text-align:right;color:var(--muted)}
 
-nav a {
-  color:#ddd2bc;
-  text-decoration:none;
-  font-size:12px;
-  letter-spacing:2px;
-  transition:.3s;
-}
+/* ---------- MODAL ---------- */
+.modal-bg{position:fixed;inset:0;background:rgba(4,7,14,.8);backdrop-filter:blur(6px);z-index:200;
+  display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.open{display:flex}
+.modal{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--gold2);border-radius:20px;
+  width:100%;max-width:420px;padding:36px;position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.92);opacity:0}}
+.modal .close{position:absolute;top:14px;right:16px;background:none;border:none;color:var(--muted);font-size:1.3rem}
+.modal .close:hover{color:var(--gold)}
+.modal h3{text-align:center;font-size:1.4rem;margin-bottom:4px}
+.modal .sub{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:24px}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tabs button{flex:1;padding:10px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);font-weight:700}
+.tabs button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1205;border-color:transparent}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.78rem;color:var(--muted);margin-bottom:6px;letter-spacing:1px;text-transform:uppercase}
+.field input{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--border);border-radius:9px;
+  padding:12px 14px;color:var(--text);font-size:.95rem;outline:none}
+.field input:focus{border-color:var(--gold2)}
+.modal .btn-gold{width:100%;padding:13px;font-size:1rem;margin-top:6px}
+.form-msg{text-align:center;font-size:.84rem;margin-top:14px;min-height:18px}
+.form-msg.ok{color:var(--green)} .form-msg.err{color:var(--red)}
+.user-chip{display:flex;align-items:center;gap:9px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.4);
+  color:var(--green);padding:8px 16px;border-radius:999px;font-weight:700;font-size:.85rem}
+.user-chip button{background:none;border:none;color:var(--red);font-weight:700;font-size:.78rem}
 
-nav a:hover { color:var(--gold); }
+/* ---------- TOAST ---------- */
+#toast{position:fixed;bottom:26px;right:26px;z-index:300;background:linear-gradient(135deg,var(--gold),var(--gold2));
+  color:#1a1205;font-weight:800;padding:14px 22px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);
+  transform:translateY(120px);transition:.35s;max-width:320px;font-size:.9rem}
+#toast.show{transform:translateY(0)}
 
-.hero {
-  min-height:760px;
-  height:100vh;
-  max-height:1000px;
-  position:relative;
-  display:flex;
-  align-items:center;
-  padding:100px 10%;
-  background:
-  linear-gradient(90deg,#080c0eeF 0%,#080c0e99 48%,#080c0e22 100%),
-  linear-gradient(0deg,#090c0d 0%,transparent 40%),
-  url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=2000&q=85') center/cover;
-}
-
-.hero-content { max-width:650px; }
-
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:11px;
-  margin-bottom:25px;
-}
-
-h1 {
-  font-family:'Cinzel',serif;
-  font-size:clamp(48px,7vw,90px);
-  line-height:1.08;
-  color:#f1e8d7;
-  font-weight:600;
-  text-shadow:0 4px 20px #000;
-}
-
-h1 span { color:var(--gold); }
-
-.hero-description {
-  max-width:490px;
-  line-height:1.9;
-  color:#c6c0b4;
-  font-size:15px;
-  margin:25px 0 35px;
-}
-
-.btn {
-  display:inline-block;
-  padding:17px 38px;
-  background:linear-gradient(135deg,#d9b46e,#98713b);
-  color:#15110b;
-  font-family:'Cinzel',serif;
-  font-weight:700;
-  font-size:13px;
-  letter-spacing:2px;
-  text-decoration:none;
-  border:1px solid #f4d99b;
-  transition:.3s;
-}
-
-.btn:hover {
-  transform:translateY(-4px);
-  box-shadow:0 10px 35px #d6ad6340;
-}
-
-.section {
-  padding:110px 10%;
-  text-align:center;
-}
-
-.section-label {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:5px;
-  margin-bottom:20px;
-}
-
-h2 {
-  font-family:'Cinzel',serif;
-  font-size:clamp(30px,4vw,48px);
-  font-weight:500;
-  margin-bottom:25px;
-}
-
-.section-text {
-  color:#aaa79e;
-  max-width:650px;
-  margin:0 auto;
-  line-height:1.9;
-  font-size:14px;
-}
-
-.features {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:25px;
-  margin-top:65px;
-}
-
-.feature {
-  padding:45px 28px;
-  background:linear-gradient(145deg,#171d1d,#0e1212);
-  border:1px solid #d6ad6330;
-  transition:.3s;
-}
-
-.feature:hover {
-  transform:translateY(-8px);
-  border-color:var(--gold);
-}
-
-.feature-icon {
-  font-size:35px;
-  margin-bottom:25px;
-}
-
-.feature h3 {
-  font-family:'Cinzel',serif;
-  color:var(--gold);
-  font-size:19px;
-  margin-bottom:15px;
-}
-
-.feature p {
-  color:#99968e;
-  font-size:13px;
-  line-height:1.8;
-}
-
-.world {
-  min-height:480px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding:90px 10%;
-  background:
-  linear-gradient(#090c0db0,#090c0ddd),
-  url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85') center/cover;
-}
-
-.world-content { max-width:700px; }
-
-.world p {
-  color:#c0b9aa;
-  line-height:1.9;
-  margin:20px 0 30px;
-}
-
-footer {
-  background:#060808;
-  padding:45px 10%;
-  text-align:center;
-  border-top:1px solid #ffffff15;
-}
-
-footer .logo { margin-bottom:18px; }
-
-footer p {
-  font-size:11px;
-  color:#777;
-  line-height:2;
-}
-
-@media(max-width:768px) {
-  header { padding:20px 5%; }
-  nav { gap:13px; }
-  nav a { font-size:9px; letter-spacing:1px; }
-  .logo { font-size:16px; }
-  .hero { padding:100px 7%; min-height:700px; }
-  .features { grid-template-columns:1fr; }
-  .section { padding:80px 7%; }
-}
-
-@media(max-width:430px) {
-  header { flex-direction:column; gap:15px; }
-}
+footer{border-top:1px solid var(--border);padding:40px 6vw;text-align:center;color:var(--muted);font-size:.85rem}
+footer .logo{justify-content:center;margin-bottom:12px}
+@media(max-width:720px){.nav-links a:not(.keep){display:none}.hero{padding-top:120px}}
 </style>
+<base target="_blank">
 </head>
 <body>
 
-<header>
-  <div class="logo">ETERNAL LANDS</div>
-  <nav>
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#world">WORLD</a>
-    <a href="#play">PLAY</a>
-  </nav>
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <svg class="gem" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 8L12 22L3 8L12 2Z" fill="url(#g1)"/><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c75e"/><stop offset="1" stop-color="#c9973b"/></linearGradient></defs></svg>
+    ETERNAL <span>LANDS</span>
+  </a>
+  <div class="nav-links">
+    <a href="#market">Marketplace</a>
+    <a href="#download">Download</a>
+    <a href="#" onclick="openModal('login');return false;">Login</a>
+    <a href="#" onclick="openModal('register');return false;">Register</a>
+    <button class="btn-gold keep" onclick="openModal('register')">Play Free</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="badge">The MMORPG Marketplace Revolution</div>
+  <h1>OWN YOUR LEGEND.<br>TRADE YOUR DESTINY.</h1>
+  <p>Enter a vast open world where every sword, pet and parcel of land is a true digital asset.
+     Explore, battle, craft and trade on the player-driven marketplace of Eternal Lands.</p>
+  <div class="hero-btns">
+    <button class="btn-gold" onclick="openModal('register')">Create Free Account</button>
+    <a class="btn-ghost" href="#download">Download for Windows</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="v">$3,000,000,000+</div><div class="l">Total Market Value</div></div>
+    <div class="stat"><div class="v" id="statPlayers">—</div><div class="l">Active Players</div></div>
+    <div class="stat"><div class="v">120+</div><div class="l">Unique Items</div></div>
+    <div class="stat"><div class="v">24/7</div><div class="l">Live Trading</div></div>
+  </div>
 </header>
 
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="eyebrow">A WORLD BEYOND IMAGINATION</div>
-    <h1>YOUR LEGEND<br>BEGINS IN<br><span>ETERNAL LANDS</span></h1>
-    <p class="hero-description">
-      Enter a vast fantasy world filled with ancient mysteries,
-      dangerous creatures, powerful magic and endless adventures.
-      Your journey awaits.
-    </p>
-    <a href="#play" class="btn">ENTER THE WORLD</a>
+<!-- LIVE TRANSACTION TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-label">🔴 LIVE</div>
+  <div class="ticker" id="ticker"></div>
+</div>
+
+<!-- MARKETPLACE -->
+<section id="market">
+  <div class="sec-head">
+    <h2>Player <em>Marketplace</em></h2>
+    <p>True ownership of every item. Buy, sell and collect rare assets — over $3 billion USD in market value.</p>
+  </div>
+  <div class="market-tools">
+    <input type="text" id="search" placeholder="Search items..." oninput="renderMarket()">
+    <select id="catFilter" onchange="renderMarket()">
+      <option value="">All Categories</option>
+    </select>
+    <select id="rFilter" onchange="renderMarket()">
+      <option value="">All Rarities</option>
+      <option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option>
+    </select>
+    <select id="sort" onchange="renderMarket()">
+      <option value="pop">Sort: Popularity</option>
+      <option value="asc">Price: Low → High</option>
+      <option value="desc">Price: High → Low</option>
+    </select>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="market-foot" id="countLabel"></div>
+</section>
+
+<!-- DOWNLOAD -->
+<section id="download">
+  <div class="sec-head">
+    <h2>Download for <em>Windows</em></h2>
+    <p>One client. One world. Start your journey in minutes.</p>
+  </div>
+  <div class="dl-box">
+    <div class="os">🪟</div>
+    <h3>Eternal Lands Client — v2.8.1</h3>
+    <p>Windows 10 / 11 (64-bit) · Free to Play</p>
+    <div class="dl-meta">
+      <span>⬇ 4.2M downloads</span><span>💾 2.4 GB</span><span>✅ Verified &amp; Safe</span><span>🌐 EN / PT / ES</span>
+    </div>
+    <button class="btn-gold" style="font-size:1.05rem;padding:15px 40px" onclick="fakeDownload()">⬇ Download for Windows</button>
+    <div class="req">
+      <h4>System Requirements</h4>
+      <table>
+        <tr><td>OS</td><td>Windows 10 / 11 (64-bit)</td></tr>
+        <tr><td>Processor</td><td>Intel i3 / Ryzen 3 or better</td></tr>
+        <tr><td>Memory</td><td>8 GB RAM</td></tr>
+        <tr><td>Graphics</td><td>GeForce GTX 750 / RX 550</td></tr>
+        <tr><td>Storage</td><td>5 GB available space</td></tr>
+      </table>
+    </div>
   </div>
 </section>
 
-<section class="section" id="about">
-  <div class="section-label">DISCOVER THE ADVENTURE</div>
-  <h2>A WORLD OF POSSIBILITIES</h2>
-  <p class="section-text">
-    Explore a fantasy universe where every journey is different.
-    Discover new places, develop your abilities and create your
-    own story in a living world of adventure.
-  </p>
-
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">⚔️</div>
-      <h3>Epic Adventures</h3>
-      <p>Explore mysterious lands, face dangerous challenges and discover ancient secrets.</p>
+<!-- AUTH MODAL -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="close" onclick="closeModal()">✕</button>
+    <h3 id="mTitle">Welcome back</h3>
+    <div class="sub" id="mSub">Sign in to access your inventory</div>
+    <div class="tabs">
+      <button id="tabLogin" onclick="switchTab('login')">Login</button>
+      <button id="tabRegister" onclick="switchTab('register')">Register</button>
     </div>
-
-    <div class="feature">
-      <div class="feature-icon">🛡️</div>
-      <h3>Become Stronger</h3>
-      <p>Develop your character, improve your abilities and master your chosen path.</p>
-    </div>
-
-    <div class="feature">
-      <div class="feature-icon">🌍</div>
-      <h3>Living World</h3>
-      <p>Meet other adventurers and experience a persistent fantasy universe.</p>
-    </div>
+    <form id="authForm" onsubmit="return handleAuth(event)">
+      <div class="field" id="fUser"><label>Username</label><input id="inUser" required minlength="3" placeholder="e.g. dragon_slayer99"></div>
+      <div class="field"><label>Password</label><input id="inPass" type="password" required minlength="6" placeholder="••••••••"></div>
+      <div class="field" id="fConfirm" style="display:none"><label>Confirm Password</label><input id="inConfirm" type="password" placeholder="••••••••"></div>
+      <button class="btn-gold" type="submit" id="submitBtn">Sign In</button>
+    </form>
+    <div class="form-msg" id="formMsg"></div>
   </div>
-</section>
+</div>
 
-<section class="world" id="world">
-  <div class="world-content">
-    <div class="section-label">THE JOURNEY AWAITS</div>
-    <h2>BEYOND THE KNOWN WORLD</h2>
-    <p>
-      Ancient forests, forgotten ruins and distant kingdoms.
-      There is always something waiting beyond the horizon.
-      Are you ready to discover it?
-    </p>
-    <a href="#play" class="btn">START YOUR JOURNEY</a>
-  </div>
-</section>
-
-<section class="section" id="play">
-  <div class="section-label">YOUR ADVENTURE STARTS HERE</div>
-  <h2>THE WORLD IS WAITING</h2>
-  <p class="section-text">
-    Take your first steps into the world of Eternal Lands.
-    Become part of an adventure that never ends.
-  </p>
-  <br><br>
-  <a href="https://www.eternal-lands.com/" target="_blank" class="btn">
-    PLAY ETERNAL LANDS
-  </a>
-</section>
+<div id="toast"></div>
 
 <footer>
-  <div class="logo">ETERNAL LANDS</div>
-  <p>A WORLD OF ADVENTURE AWAITS.</p>
-  <p>© 2026 Eternal Lands. All rights reserved.</p>
+  <div class="logo"><svg class="gem" viewBox="0 0 24 24" width="26" height="26"><path d="M12 2L21 8L12 22L3 8L12 2Z" fill="#c9973b"/></svg>ETERNAL <span>LANDS</span></div>
+  <p>© 2026 Eternal Lands. All rights reserved. Marketplace values in USD. Play responsibly.</p>
 </footer>
 
+<script>
+/* =================== DATA: 120+ ITEMS =================== */
+const CATS = {
+  "Weapons":      {color:"#f87171", shape:"sword"},
+  "Armor":        {color:"#60a5fa", shape:"shield"},
+  "Potions":      {color:"#34d399", shape:"flask"},
+  "Resources":    {color:"#fbbf24", shape:"ore"},
+  "Mounts":       {color:"#c084fc", shape:"horse"},
+  "Pets":         {color:"#fb923c", shape:"paw"},
+  "Land Deeds":   {color:"#4fd8ff", shape:"scroll"},
+  "Artifacts":    {color:"#f0c75e", shape:"orb"}
+};
+const NAMES = {
+  "Weapons":["Dragonfang Blade","Void Reaver","Frostbite Bow","Thunder Maul","Shadow Dagger","Celestial Staff","Bloodthorn Rapier","Emberbrand Sword","Stormcaller Axe","Moonlit Scythe","Golemcrusher Hammer","Phantom Edge","Sunflare Longsword","Dreadnought Claymore","Wyvern Pike","Rune-Etched Saber","Tidebreaker Trident","Soulrender Scythe","Starfall Crossbow","Inferno Katana","Galeforce Spear","Obsidian Mace","Lichbane Scepter","Aurora Bow","Titanbone Greatsword"],
+  "Armor":["Dragonscale Plate","Wraithweave Robe","Sentinel Shield","Voidwalker Helm","Griffonhide Boots","Crystalguard Gauntlets","Ebonheart Cuirass","Radiant Circlet","Titanforged Greaves","Shadowveil Cloak","Stormplate Pauldrons","Emberweave Hood","Runestone Belt","Moonclasp Amulet","Bulwark Tower Shield","Phoenix Down Mantle","Deepsea Aegis","Warlord Helm","Silkweave Gloves","Ironbark Chestguard"],
+  "Potions":["Elixir of Immortality","Mana Surge Draught","Vial of Dragon Blood","Potion of Shadows","Grand Healing Tonic","Philosopher's Brew","Elixir of Swiftness","Fire Resistance Flask","Frost Ward Potion","Elixir of Giants","Rejuvenation Serum","Ambrosia Nectar","Potion of Luck","Stoneheart Elixir","Venom Antidote","Elixir of Clarity","Chrono Rewind Draught","Lifebinder Essence"],
+  "Resources":["Aether Crystal","Void Ore","Sunsteel Ingot","Dragon Leather","Moonshard","Phoenix Feather","Ancient Wood","Starlight Dust","Runed Core","Hellfire Gem","Frost Sapphire","Titan Alloy Bar","Spirit Silk","Celestial Pearl","Emberstone","Windwoven Cloth","Primal Essence","Ghost Iron","Suncrown Petal","Deep Core Fragment","Mana-Thread","Blood Ruby","Storm Essence","Mithril Chunk"],
+  "Mounts":["Shadowmare Steed","Golden Gryphon","Frost Wyrm","Storm Roc","Ember Wolf","Celestial Stag","Void Panther","Sandstorm Camel","Tidal Leviathan","Skywhale","Ironback Boar","Dawnstalker Lynx","Nether Drake","Glacier Bear","Phoenix Hatchling Mount","Moonstalker Tiger"],
+  "Pets":["Baby Dragon","Sprite Familiar","Void Kitten","Rock Golemling","Frost Fox","Ember Salamander","Ghostly Owl","Thunder Cub","Mossback Tortoise","Starlight Fawn","Shadow Ferret","Cinder Imp","Aqua Serpent","Wind Falcon","Crystal Beetle","Duskwing Bat","Lava Slime","Prism Butterfly","Ancient Wisp","Gloom Spiderling","Sunpetal Bunny","Frostbloom Sprite"],
+  "Land Deeds":["Mystic Forest Parcel","Floating Isles Deed","Volcanic Valley Plot","Undersea Territory","Celestial Plains Estate","Shadowfen Marsh Deed","Crystal Cave Claim","Ember Dunes Plot","Frozen Tundra Grant","Skyhaven Parcel","Ruined Citadel Deed","Moonlit Meadow Plot","Storm Coast Claim","Verdant Jungle Grant","Desert Oasis Deed"],
+  "Artifacts":["Eye of Eternity","Chalice of Kings","Tablet of Creation","Crown of the Fallen","Heart of the Void","Scepter of Ages","Mirror of Fates","Horn of Valhalla","Lantern of Souls","Orb of Prophecy","Tome of Forbidden Lore","Hourglass of Destiny","Seal of the First King","Comet Fragment","Labyrinth Key","Throne of Echoes","Codex Infinite","Starforge Core","Pendant of the Voidmother","Goblet of Evernight"]
+};
+const RARITIES = [
+  ["Common",1],["Uncommon",1.4],["Rare",2.4],["Epic",5],["Legendary",14]
+];
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const rnd = mulberry32(1337);
+
+let ITEMS = [];
+let id = 0;
+for(const cat in NAMES){
+  NAMES[cat].forEach(name=>{
+    // weighted rarity: higher index rarer
+    const r = rnd();
+    let ri = r<0.42?0 : r<0.68?1 : r<0.87?2 : r<0.97?3 : 4;
+    const [rarity,mult] = RARITIES[ri];
+    const base = 4 + rnd()*95;                 // $4 – $99 base
+    const price = Math.max(1.5, +(base*mult*(0.85+rnd()*0.4)).toFixed(2));
+    ITEMS.push({id:id++, name, cat, rarity, price, pop:Math.round(rnd()*10000)});
+  });
+}
+
+/* =================== SVG ICONS (inline, no external deps) =================== */
+function iconSVG(shape, color, seed){
+  const g = "g"+seed;
+  const shapes = {
+    sword:`<path d="M12 2l3 3-1 9-2 2-2-2-1-9z" fill="${color}"/><rect x="11" y="16" width="2" height="6" rx="1" fill="#8b6b2f"/><rect x="8" y="14" width="8" height="2" rx="1" fill="#8b6b2f"/>`,
+    shield:`<path d="M12 2l8 3v6c0 5-3.5 9.5-8 11-4.5-1.5-8-6-8-11V5z" fill="${color}" opacity=".9"/><path d="M12 5l5 2v4c0 3.4-2.2 6.6-5 8-2.8-1.4-5-4.6-5-8V7z" fill="#0f1526" opacity=".55"/>`,
+    flask:`<path d="M10 2h4v5l4 9a3 3 0 01-2.7 4.3H8.7A3 3 0 016 16l4-9z" fill="${color}" opacity=".9"/><path d="M7.4 14h9.2l1.4 3H6z" fill="#0f1526" opacity=".35"/>`,
+    ore:`<path d="M12 2l7 5-2 11-5 4-5-4-2-11z" fill="${color}"/><path d="M12 6l3.5 2.5-1 6L12 16l-2.5-1.5-1-6z" fill="#0f1526" opacity=".35"/>`,
+    horse:`<ellipse cx="12" cy="14" rx="7" ry="4.5" fill="${color}"/><circle cx="17" cy="8" r="3.2" fill="${color}"/><path d="M15.5 4.5l4-1-1 4z" fill="${color}"/><rect x="6" y="17" width="1.8" height="5" rx=".9" fill="${color}"/><rect x="15" y="17" width="1.8" height="5" rx=".9" fill="${color}"/>`,
+    paw:`<circle cx="12" cy="15" r="4.5" fill="${color}"/><circle cx="6.5" cy="9.5" r="2" fill="${color}"/><circle cx="17.5" cy="9.5" r="2" fill="${color}"/><circle cx="9.5" cy="6" r="2" fill="${color}"/><circle cx="14.5" cy="6" r="2" fill="${color}"/>`,
+    scroll:`<rect x="5" y="4" width="14" height="16" rx="2" fill="${color}"/><rect x="7" y="7" width="10" height="1.6" fill="#0f1526" opacity=".5"/><rect x="7" y="10.5" width="10" height="1.6" fill="#0f1526" opacity=".5"/><rect x="7" y="14" width="6" height="1.6" fill="#0f1526" opacity=".5"/>`,
+    orb:`<circle cx="12" cy="12" r="8" fill="${color}"/><ellipse cx="9" cy="9" rx="3" ry="2" fill="#fff" opacity=".45"/><circle cx="12" cy="12" r="10.5" fill="none" stroke="${color}" stroke-opacity=".4" stroke-dasharray="3 4"/>`
+  };
+  return `<svg class="icon" viewBox="0 0 24 24"><defs><radialGradient id="${g}" cx=".5" cy=".35" r=".9"><stop offset="0" stop-color="#2a3452"/><stop offset="1" stop-color="#111827"/></radialGradient></defs><circle cx="12" cy="12" r="11.2" fill="url(#${g})" stroke="${color}" stroke-opacity=".55"/>${shapes[shape]}</svg>`;
+}
+const usdIcon = `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#f0c75e"/><path d="M12 5v14M15.5 8.2c-.7-1-2-1.6-3.5-1.6-2 0-3.4 1.1-3.4 2.7 0 3.7 7.2 1.9 7.2 5.5 0 1.7-1.5 2.9-3.8 2.9-1.6 0-3-.7-3.8-1.8" stroke="#1a1205" stroke-width="2" stroke-linecap="round"/></svg>`;
+
+/* =================== MARKET RENDER =================== */
+const catSel = document.getElementById('catFilter');
+Object.keys(CATS).forEach(c=>{const o=document.createElement('option');o.textContent=c;catSel.appendChild(o);});
+
+function renderMarket(){
+  const q = document.getElementById('search').value.toLowerCase();
+  const cat = catSel.value, rar = document.getElementById('rFilter').value;
+  const sort = document.getElementById('sort').value;
+  let list = ITEMS.filter(i=> i.name.toLowerCase().includes(q) && (!cat||i.cat===cat) && (!rar||i.rarity===rar));
+  if(sort==='asc') list.sort((a,b)=>a.price-b.price);
+  else if(sort==='desc') list.sort((a,b)=>b.price-a.price);
+  else list.sort((a,b)=>b.pop-a.pop);
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.map(i=>`
+    <div class="card">
+      <span class="rarity r-${i.rarity}">${i.rarity}</span>
+      ${iconSVG(CATS[i.cat].shape, CATS[i.cat].color, i.id)}
+      <h3>${i.name}</h3>
+      <div class="cat">${i.cat}</div>
+      <div class="price">${usdIcon} $${i.price.toLocaleString('en-US',{minimumFractionDigits:2})}</div>
+      <button class="buy" onclick="buyItem('${i.name.replace(/'/g,"\\'")}',${i.price})">Buy Now</button>
+    </div>`).join('');
+  document.getElementById('countLabel').textContent = `Showing ${list.length} of ${ITEMS.length} items · Total market value: $3,000,000,000+ USD`;
+}
+renderMarket();
+
+/* =================== LIVE TRANSACTIONS TICKER =================== */
+const COINS = [
+  ["BTC","#f7931a"],["ETH","#627eea"],["USDT","#26a17b"],["SOL","#9945ff"],
+  ["BNB","#f0b90b"],["XRP","#25a4e8"],["DOGE","#c2a633"],["ADA","#0d61a9"],["LTC","#bfbbbb"]
+];
+function makeTx(){
+  const it = ITEMS[Math.floor(Math.random()*ITEMS.length)];
+  const [sym,col] = COINS[Math.floor(Math.random()*COINS.length)];
+  const amt = (it.price*(0.9+Math.random()*0.2)).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+  return `<span class="tx"><span class="dot"></span><span class="coin" style="background:${col}">${sym}</span><span class="amt">${amt}</span><span class="item">${it.name}</span></span>`;
+}
+const ticker = document.getElementById('ticker');
+ticker.innerHTML = Array.from({length:18},makeTx).join('');
+setInterval(()=>{ ticker.innerHTML = Array.from({length:18},makeTx).join(''); }, 30000);
+
+/* fake live player counter */
+let players = 48213;
+const sp = document.getElementById('statPlayers');
+function drawPlayers(){ sp.textContent = players.toLocaleString('en-US'); }
+drawPlayers();
+setInterval(()=>{ players += Math.floor(Math.random()*30-12); drawPlayers(); }, 2500);
+
+/* =================== AUTH =================== */
+let mode = 'login';
+function openModal(m){ document.getElementById('modalBg').classList.add('open'); switchTab(m); }
+function closeModal(){ document.getElementById('modalBg').classList.remove('open'); }
+function switchTab(m){
+  mode = m;
+  document.getElementById('tabLogin').classList.toggle('active', m==='login');
+  document.getElementById('tabRegister').classList.toggle('active', m==='register');
+  document.getElementById('fConfirm').style.display = m==='register'?'block':'none';
+  document.getElementById('mTitle').textContent = m==='login'?'Welcome back':'Join Eternal Lands';
+  document.getElementById('mSub').textContent = m==='login'?'Sign in to access your inventory':'Create your free account in seconds';
+  document.getElementById('submitBtn').textContent = m==='login'?'Sign In':'Create Account';
+  document.getElementById('formMsg').textContent='';
+}
+function handleAuth(e){
+  e.preventDefault();
+  const u = document.getElementById('inUser').value.trim();
+  const p = document.getElementById('inPass').value;
+  const msg = document.getElementById('formMsg');
+  const users = JSON.parse(localStorage.getItem('el_users')||'{}');
+  if(mode==='register'){
+    if(p !== document.getElementById('inConfirm').value){ msg.className='form-msg err'; msg.textContent='Passwords do not match.'; return false; }
+    if(users[u]){ msg.className='form-msg err'; msg.textContent='Username already taken.'; return false; }
+    users[u] = p; localStorage.setItem('el_users', JSON.stringify(users));
+    localStorage.setItem('el_session', u);
+    msg.className='form-msg ok'; msg.textContent='Account created! Welcome, '+u+'.';
+    toast('✅ Account created — welcome, '+u+'!');
+    setTimeout(()=>{ closeModal(); paintAuth(); }, 900);
+  } else {
+    if(users[u] && users[u]===p){
+      localStorage.setItem('el_session', u);
+      msg.className='form-msg ok'; msg.textContent='Signed in successfully!';
+      toast('⚔️ Welcome back, '+u+'!');
+      setTimeout(()=>{ closeModal(); paintAuth(); }, 700);
+    } else { msg.className='form-msg err'; msg.textContent='Invalid username or password.'; }
+  }
+  return false;
+}
+function logout(){ localStorage.removeItem('el_session'); paintAuth(); toast('Signed out. See you soon!'); }
+function paintAuth(){
+  const s = localStorage.getItem('el_session');
+  const links = document.querySelector('.nav-links');
+  if(s){
+    links.innerHTML = `
+      <a href="#market">Marketplace</a>
+      <a href="#download">Download</a>
+      <span class="user-chip">👤 ${s} <button onclick="logout()">Logout</button></span>`;
+  }
+}
+
+/* =================== TOAST / BUY / DOWNLOAD =================== */
+let toastT;
+function toast(t){
+  const el = document.getElementById('toast');
+  el.textContent = t; el.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(()=>el.classList.remove('show'), 3200);
+}
+function buyItem(name, price){
+  const s = localStorage.getItem('el_session');
+  if(!s){ toast('🔒 Please login to purchase items.'); openModal('login'); return; }
+  toast(`🛒 Purchased "${name}" for $${price.toFixed(2)} — added to ${s}'s inventory!`);
+}
+function fakeDownload(){ toast('⬇ Download started: EternalLands-Setup-v2.8.1.exe (2.4 GB)'); }
+
+paintAuth();
+</script>
 </body>
 </html>
