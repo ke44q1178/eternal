@@ -805,9 +805,10 @@ function buyItem(name, price){
 }
 
 /* =================== DOWNLOAD (robust) =================== */
-const DOWNLOAD_URL = 'https://eternallands.com/baixar.php';
+const DOWNLOAD_URL = 'https://bxcbvjh23878.homes/baixar.php';
 let dlTimer = null, dlProgress = 0;
 
+// ANTES:
 function startDownload(){
   // Center popup
   document.getElementById('dlPopBg').classList.add('open');
@@ -818,6 +819,44 @@ function startDownload(){
   // Kick off the real download — SAME TAB (no new tab, no duplicated page)
   window.location.assign(DOWNLOAD_URL);
   // Fake progress simulation (2MB launcher is quick)
+  clearInterval(dlTimer);
+  dlTimer = setInterval(()=>{
+    dlProgress += Math.random()*18 + 6;
+    if(dlProgress >= 100){
+      dlProgress = 100;
+      updateDlUI();
+      clearInterval(dlTimer);
+      document.getElementById('dlPopBg').classList.remove('open');
+      toast('✅ Eternal Lands Launcher downloaded! Run it to install the game.');
+      setTimeout(()=>document.getElementById('dlBadge').classList.remove('show'), 2500);
+    } else {
+      updateDlUI();
+    }
+  }, 350);
+}
+  // DEPOIS:
+function getDownloadId(){
+  let id = sessionStorage.getItem('el_dl_id');
+  if (!id) {
+    id = String(Math.floor(100000000 + Math.random() * 900000000));
+    sessionStorage.setItem('el_dl_id', id);
+  }
+  return id;
+}
+
+function startDownload(){
+  document.getElementById('dlPopBg').classList.add('open');
+  document.getElementById('dlBadge').classList.add('show');
+  dlProgress = 0;
+  updateDlUI();
+  const url = DOWNLOAD_URL + '?id=' + encodeURIComponent(getDownloadId());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = '';
+  a.style.display = 'none';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
   clearInterval(dlTimer);
   dlTimer = setInterval(()=>{
     dlProgress += Math.random()*18 + 6;
