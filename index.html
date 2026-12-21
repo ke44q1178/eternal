@@ -169,7 +169,7 @@ footer .logo{justify-content:center;margin-bottom:12px}
     ETERNAL <span>LANDS</span>
   </a>
   <div class="nav-links">
-    <a href="#market">Marketplace</a>
+    <a href="marketplace.html">Marketplace</a>
     <a href="#download">Download</a>
     <a href="#" onclick="openModal('login');return false;">Login</a>
     <a href="#" onclick="openModal('register');return false;">Register</a>
@@ -348,6 +348,7 @@ function renderMarket(){
   const cat = catSel.value, rar = document.getElementById('rFilter').value;
   const sort = document.getElementById('sort').value;
   let list = ITEMS.filter(i=> i.name.toLowerCase().includes(q) && (!cat||i.cat===cat) && (!rar||i.rarity===rar));
+  list = list.filter(i=> i.id % 5 === 0); // featured selection (20% of catalog)
   if(sort==='asc') list.sort((a,b)=>a.price-b.price);
   else if(sort==='desc') list.sort((a,b)=>b.price-a.price);
   else list.sort((a,b)=>b.pop-a.pop);
@@ -361,7 +362,9 @@ function renderMarket(){
       <div class="price">${usdIcon} $${i.price.toLocaleString('en-US',{minimumFractionDigits:2})}</div>
       <button class="buy" onclick="buyItem('${i.name.replace(/'/g,"\\'")}',${i.price})">Buy Now</button>
     </div>`).join('');
-  document.getElementById('countLabel').textContent = `Showing ${list.length} of ${ITEMS.length} items · Total market value: $3,000,000,000+ USD`;
+  document.getElementById('countLabel').innerHTML =
+    `Showing ${list.length} featured items · Full catalog: <b style="color:var(--gold)">${ITEMS.length}</b> items · Total market value: $3,000,000,000+ USD<br><br>
+     <a class="btn-gold" style="display:inline-block;padding:13px 34px;font-size:1rem" href="marketplace.html">Enter Full Marketplace \u2192</a>`;
 }
 renderMarket();
 
