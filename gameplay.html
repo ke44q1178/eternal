@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f19"><title>3D Gameplay · Eternal Lands 2027</title>
+<link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/gameplay.css"><link rel="stylesheet" href="assets/reward-demo.css"><link rel="stylesheet" href="assets/market-community.css"><link rel="stylesheet" href="assets/game-portal.css"><link rel="stylesheet" href="assets/platform-panel.css"><link rel="stylesheet" href="assets/dungeon.css"></head>
+<body class="gamePage">
+<header class="siteHeader"><div class="container headerInner">
+  <a class="brand" href="index.html"><svg viewBox="0 0 48 52" aria-hidden="true"><path d="m24 2 21 12v24L24 50 3 38V14Z" fill="#12283a" stroke="#e8c17b" stroke-width="2"/><path d="m24 7 14 19-14 19-14-19Z" fill="#58cdbd" stroke="#b5f1dc"/><path d="M24 7v38l-9-19Z" fill="#267c85"/></svg><span><b>ETERNAL LANDS</b><small>REALM PORTAL</small></span></a>
+  <nav class="nav" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="gameplay.html" class="active" aria-current="page">3D Gameplay</a>
+    <a href="marketplace.html">Marketplace</a><a href="economia.html">Economy</a>
+    <a href="atividade.html">Activity</a><a href="comunidade.html">Community</a><a href="downloads.html">Downloads</a>
+  </nav><div class="headerActions"><a href="downloads.html#plataformas" class="goldBtn">Play now ↗</a></div>
+</div></header>
+<main class="container gameMain">
+  <div class="crumb">Portal / 3D Experience</div>
+  <div id="gameEconomy"></div>
+  <div class="gameTitle"><div><div class="eyebrow">Interactive experience · Aurora</div><h1>The celestial lands</h1></div>
+  <span class="simBadge"><i class="dot"></i> Real-time exploration</span></div>
+  <div class="expIntro"><div><div class="eyebrow">Guided expedition</div><b>Customize your explorer and discover the inhabitants of the valley.</b>
+    <small>Realm rewards · Aurora Valley</small></div>
+    <button class="goldBtn" id="startExp">▶ Start expedition</button></div>
+  <div class="gameAndPlatforms">
+  <div class="stage" id="stage">
+    <canvas id="view" tabindex="0" aria-label="3D exploration scene. Use WASD to move, drag to rotate the camera, and press E to interact."></canvas>
+    <div class="gameHud" id="hud">
+      <div class="playerHud"><div class="portrait">◈</div><div class="playerBars"><b>Aurora Explorer <small>LV. 12</small></b><div class="hudBar health"><i></i></div><div class="hudBar energy"><i id="energy"></i></div></div></div>
+      <div class="locationHud"><span>✧</span><div><b>Aurora Valley</b><small id="modeText">Cinematic tour</small></div></div>
+      <div class="mapHud"><canvas id="minimap" width="160" height="160" aria-label="Minimapa do Aurora Valley"></canvas><small>✦ N · AURORA</small></div>
+      <div class="questHud"><span>✧</span><div><b>Explore the valley</b><small id="questText">Approach crystals or creatures.</small></div></div>
+      <div class="hotbar"><div><span>1</span>◇</div><div><span>2</span>✧</div><div><span>3</span>◈</div><small id="crystalCount">Crystals · 0</small></div>
+      <div class="touchPad" id="touchPad"><button data-key="w" aria-label="Move forward">▲</button><button data-key="a" aria-label="Move left">◀</button><button data-key="s" aria-label="Move backward">▼</button><button data-key="d" aria-label="Move right">▶</button><button data-key="e" aria-label="Interact">E</button></div>
+      <div class="interaction" id="interaction" hidden><kbd>E</kbd> <span id="interactionText"></span></div>
+      <div class="sceneNotice" id="sceneNotice" role="status" hidden></div>
+      <div class="stageLabel">PROCEDURAL SCENE · ETERNAL LANDS</div>
+    </div>
+    <div class="dungeonHUD" id="dungeonHUD" hidden>
+      <div class="dungeonCaption"><small>✦ 3D cinematic · Eternal Lands</small><b id="dungeonName">The Convergence Dragon</b></div>
+      <div class="bossStatus" id="bossStatus" hidden><small>Colossal boss</small><b>Convergence Dragon</b>
+        <div class="bossHealth"><i id="bossHealthFill"></i></div><span id="bossHealthText">100%</span></div>
+      <div class="dungeonControls" aria-label="Cinematic chapters">
+        <button data-chapter="0" aria-pressed="false" title="Gallery of Tides">01</button><button data-chapter="1" aria-pressed="false" title="Amethyst Guardian">02</button><button data-chapter="2" aria-pressed="false" title="Convergence Sanctuary">03</button>
+        <button data-chapter="3" aria-pressed="false" title="Aurora Square">04</button><button data-chapter="4" aria-pressed="false" title="City creatures">05</button><button data-chapter="5" aria-pressed="false" title="Armor equipment">06</button>
+        <button data-chapter="6" aria-pressed="true" title="The Convergence Dragon">07</button><button data-chapter="7" aria-pressed="false" title="The explorer’s charge">08</button><button data-chapter="8" aria-pressed="false" title="Aether convergence">09</button>
+        <button id="dungeonPause" aria-label="Pause cinematic">Ⅱ</button>
+      </div>
+    </div>
+    <div class="fallback" id="fallback" hidden><div id="world"></div><div>WebGL is unavailable on this device. Displaying scene artwork.</div></div>
+  </div>
+  <aside class="platformPanel" aria-labelledby="platformTitle">
+    <div class="eyebrow">Access center · Eternal Lands</div>
+    <h2 id="platformTitle">Game download</h2>
+    <p>Choose your operating system.</p>
+    <div class="platformChoices" role="group" aria-label="Operating system">
+      <button data-platform="Windows" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5 11 4v8H2Zm11-1 9-2v10h-9ZM2 14h9v7l-9-1Zm11 0h9v9l-9-2Z" fill="currentColor"/></svg><span>Windows</span><i>›</i></button>
+      <button data-platform="macOS" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 2c0 2-1 4-3 5-1-2 1-5 3-5Zm3 15c-1 3-2 5-4 5-1 0-2-1-3-1s-2 1-3 1c-3 0-6-6-6-10 0-4 2-6 5-6 2 0 3 1 4 1s3-1 5-1c2 0 4 1 5 3-4 2-4 6-1 8Z" fill="currentColor"/></svg><span>macOS</span><i>›</i></button>
+      <button data-platform="Linux" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10c0-5 2-8 5-8s5 3 5 8l3 7-4 4H8l-4-4Z" fill="currentColor"/><ellipse cx="12" cy="15" rx="4" ry="6" fill="#172638"/><circle cx="10" cy="7" r="1.2" fill="#172638"/><circle cx="14" cy="7" r="1.2" fill="#172638"/><path d="m10 10 2-2 2 2-2 2Z" fill="#eac47f"/></svg><span>Linux</span><i>›</i></button>
+    </div>
+    <div class="platformMessage" id="platformMessage" role="status" hidden>
+      <b>You’re all set!</b><small id="platformSelected"></small>
+      <span>Version 1.8.4 ready to download.</span>
+    </div>
+    <small class="platformNote">Eternal Lands client · Version 1.8.4</small>
+  </aside>
+  </div>
+  <div class="gameControls">
+    <button class="outline" id="dungeonToggle">✦ 3D cinematic</button>
+    <button class="goldBtn" id="controlBtn">Take control</button>
+    <button class="outline" id="wardrobeBtn">◈ Wardrobe</button>
+    <button class="outline" id="tourBtn">Ⅱ Pause tour</button>
+    <button class="outline" id="resetBtn">↺ Restart</button>
+    <button class="outline" id="hudBtn">HUD</button>
+    <button class="outline" id="recordBtn">● Record WebM</button>
+    <button class="outline" id="fullBtn">⛶ Fullscreen</button>
+    <label class="quality">Quality <select id="quality"><option value="high">High</option><option value="low">Low</option></select></label>
+  </div>
+  <section class="expJourney" aria-label="Expedition progress">
+    <div class="expJourneyHead"><div><div class="eyebrow">Expedition trail</div><h2>Your journey</h2></div>
+      <div class="rewardBadge"><small>Expedition reward</small><b id="rewardValue">0 ÉT</b></div></div>
+    <div class="expSteps" id="expSteps">
+      <div data-step="0"><span>01</span><b>Equip outfit</b><small>Choose an appearance</small></div>
+      <div data-step="1"><span>02</span><b>Collect crystal</b><small>+10 ÉT</small></div>
+      <div data-step="2"><span>03</span><b>Form bond</b><small>+25 ÉT</small></div>
+    </div>
+    <div class="expNext"><span id="expStatus">Explore freely to make progress.</span><a href="downloads.html#plataformas" class="goldBtn">Play now →</a></div>
+  </section>
+  <div id="gamePortal"></div>
+  <footer class="gameFoot">Eternal Lands · Explore o Aurora Valley e os reinos conectados.</footer>
+</main>
+<aside class="liveTicker" aria-label="Market transactions">
+  <div class="liveTickerLabel"><i class="dot"></i><span>Transactions <small>Live</small></span></div>
+  <div class="liveTickerWindow" aria-live="off"><div class="liveTickerTrack" id="liveTickerTrack"></div></div>
+  <button class="liveTickerPause" id="livePause" aria-label="Pause updates" aria-pressed="false">Ⅱ</button>
+</aside>
+<dialog id="wardrobeDialog" class="wardrobeDialog">
+  <div class="eyebrow">Explorer customization</div><h2>Explorer wardrobe</h2>
+  <p>Choose a cloak to change the character’s appearance in the scene.</p>
+  <div class="outfitOptions">
+    <button data-outfit="0"><i style="--outfit:#31869a"></i><b>Aurora Guardian</b><small>Turquoise and gold</small></button>
+    <button data-outfit="1"><i style="--outfit:#9163bb"></i><b>Astral Traveler</b><small>Violet and silver</small></button>
+    <button data-outfit="2"><i style="--outfit:#58a77d"></i><b>Jade Set</b><small>Green and gold</small></button>
+  </div>
+  <div class="wardrobeActions"><button class="outline" id="wardrobeClose">Close</button><button class="goldBtn" id="equipBtn">Equip appearance</button></div>
+</dialog>
+<script src="assets/visuals.js"></script><script src="assets/expedition.js"></script><script src="assets/game-world.js"></script><script src="assets/dungeon-scene.js"></script><script src="assets/city-scene.js"></script><script src="assets/boss-scene.js"></script><script src="assets/gameplay.js"></script><script src="assets/reward-template.js"></script><script src="assets/reward-demo.js"></script><script src="assets/platform-panel.js"></script>
+<script src="assets/data.js"></script><script src="assets/market-data.js"></script><script src="assets/market-art.js"></script><script src="assets/players.js"></script><script src="assets/player-portraits.js"></script><script src="assets/listings.js"></script><script src="assets/channels.js"></script><script src="assets/game-portal.js"></script><script src="assets/market-live.js"></script>
+</body></html>

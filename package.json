@@ -1,0 +1,9 @@
+{
+  "name": "eternal-lands-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eternal Lands 2027 multipage portal",
+  "scripts": {
+    "dev": "node dev-server.cjs"
+  }
+}
