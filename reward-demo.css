@@ -1,0 +1,16 @@
+.rewardDemo{width:min(430px,calc(100vw - 28px));max-height:90vh;overflow:auto;color:var(--text);background:radial-gradient(ellipse at 50% 0,#345648 0,#172738 36%,#101b29 80%);border:1px solid #86724c;border-radius:21px;padding:22px;box-shadow:0 24px 85px #0009,0 0 36px #d7b26826}
+.rewardDemo[open]{animation:rewardAppear .25s ease-out}.rewardDemo::backdrop{background:#050b15b5;backdrop-filter:blur(5px)}
+@keyframes rewardAppear{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.rewardClose{position:absolute;right:12px;top:12px;width:31px;height:31px;border:1px solid var(--line);border-radius:9px;background:#102031;color:var(--muted);font-size:21px;line-height:1}
+.rewardTop{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;font-weight:750;letter-spacing:1.3px;text-transform:uppercase;padding-right:26px}
+.rewardGem{width:30px;height:30px;display:grid;place-items:center;border:1px solid #a28b55;border-radius:9px;background:linear-gradient(135deg,#6d5933,#213c42);font-size:19px}
+.rewardAmount{text-align:center;margin:16px 0 17px;padding:15px 8px;border:1px solid #ae965c66;border-radius:14px;background:radial-gradient(ellipse at center,#ad874333,#142333 76%)}
+.rewardAmount small,.rewardAmount span{display:block;color:#b9cfcb;font-size:12px}.rewardAmount strong{display:block;color:#ffe0a0;font:600 clamp(36px,8vw,52px)/1.15 var(--serif);text-shadow:0 0 20px #d5ac5755}
+.rewardDemo h2{font:400 28px/1.15 var(--serif);color:#f8e9cf;margin:6px 0}.rewardDemo p{color:var(--muted);font-size:14px;margin:5px 0 12px}
+.rewardNetworks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rewardNetworks button{display:flex;flex-direction:column;align-items:center;gap:2px;border:1px solid #354a60;background:#122031;border-radius:12px;padding:11px 3px;color:var(--text)}
+.rewardNetworks button:hover,.rewardNetworks button[aria-pressed=true]{border-color:var(--mint);background:#19362f;box-shadow:inset 0 0 14px #69dfc412}.rewardNetworks svg{width:29px;height:29px;margin-bottom:3px}.rewardNetworks b{font-size:12px}.rewardNetworks small{font-size:10px;color:var(--muted)}
+.rewardCollect{width:100%;margin-top:14px}.rewardCollect:disabled{opacity:.5;cursor:default;filter:none}
+.rewardActions{display:grid;gap:8px;margin-top:14px}.rewardActions .rewardCollect{margin-top:0}.rewardDeclineBtn{width:100%;font-size:13px}
+.rewardDisclaimer{margin-top:14px;border-top:1px solid var(--line);padding-top:10px;color:#b9c8d6;font-size:12px}
+#rewardStepTwo{text-align:center;padding-top:16px}.rewardSuccess{width:58px;height:58px;display:grid;place-items:center;margin:0 auto 12px;border:1px solid #5ba88e;border-radius:50%;background:#20483b;color:#9aebce;font-size:29px}.rewardSelected{color:var(--mint);font-size:13px}
+@media(prefers-reduced-motion:reduce){.rewardDemo[open]{animation:none}}

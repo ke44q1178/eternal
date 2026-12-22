@@ -17,7 +17,7 @@ for(const page of files){
   const scripts=['data.js','market-data.js','market-art.js','visuals.js','expedition.js','channels.js'];
   if(page==='marketplace')scripts.push('players.js','player-portraits.js','listings.js');
   scripts.push('reward-template.js','site.js');
-  for(const f of scripts)vm.runInContext(read('assets/'+f),ctx,{filename:f,timeout:3000});
+  for(const f of scripts)vm.runInContext(read(''+f),ctx,{filename:f,timeout:3000});
   assert.ok(get('#app').innerHTML.length>300,page+' sem conteúdo');
   assert.ok(!get('#shell').innerHTML.includes('demoBar'));
   assert.ok(!/simula(?:ção|do|da|dos|das|r)|demonstra|fict[ií]ci|ilustrativ/i.test(get('#shell').innerHTML+get('#app').innerHTML));
@@ -83,11 +83,11 @@ for(const page of files){
     assert.equal(get('#status0').textContent,'Downloading · 0%');
     assert.equal(get('#downloadIndicator').hidden,false);
     assert.ok(get('#modalRoot').innerHTML.includes('Extract the .ZIP file'));
-    assert.ok(get('#modalRoot').innerHTML.includes('assets/eternal-lands-launcher.png'));
-    assert.ok(fs.statSync(path.join(root,'assets/eternal-lands-launcher.png')).size>0);
+    assert.ok(get('#modalRoot').innerHTML.includes('eternal-lands-launcher.png'));
+    assert.ok(fs.statSync(path.join(root,'eternal-lands-launcher.png')).size>0);
     click({action:'close'});click({download:'0'});
     assert.equal(get('#status0').textContent,'Download stopped');
     assert.equal(get('#downloadIndicator').hidden,true);
   }
 }
-console.log('OK: eight pages, assets, and logical rendering verified.');
+console.log('OK: eight pages and logical rendering verified.');

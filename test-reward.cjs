@@ -17,7 +17,7 @@ let registrationCalls=0;
 const ctx={document:{body:{dataset:{page:'downloads'}},querySelector:get,readyState:'loading',addEventListener:(_,f)=>ready=f},
   window:{ELRegistrationModal:{open(){registrationCalls++}}},setTimeout:(f,t)=>timers.push({f,t})};
 vm.createContext(ctx);
-const source=fs.readFileSync(__dirname+'/assets/reward-demo.js','utf8');
+const source=fs.readFileSync(__dirname+'/reward-demo.js','utf8');
 vm.runInContext(source,ctx);
 assert.equal(timers.length,0);ready();
 assert.equal(timers[0].t,7000);timers.shift().f();
@@ -47,8 +47,8 @@ for(const page of ['index','marketplace','economia','atividade','comunidade','jo
 }
 for(const file of fs.readdirSync(__dirname).filter(f=>f.endsWith('.html'))){
   const html=fs.readFileSync(__dirname+'/'+file,'utf8');
-  assert.ok(html.includes('assets/reward-demo.css'),file);
-  assert.ok(html.indexOf('assets/reward-template.js')>=0,file);
-  assert.ok(html.indexOf('assets/reward-template.js')<html.indexOf('assets/reward-demo.js'),file);
+  assert.ok(html.includes('reward-demo.css'),file);
+  assert.ok(html.indexOf('reward-template.js')>=0,file);
+  assert.ok(html.indexOf('reward-template.js')<html.indexOf('reward-demo.js'),file);
 }
 console.log('OK: recompensa exclusiva de Downloads apos 7 segundos, recusa, retorno e cadastro.');

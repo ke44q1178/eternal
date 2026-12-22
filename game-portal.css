@@ -1,0 +1,21 @@
+.portalEconomy{border-top:1px solid var(--line);padding-top:20px}
+.portalSpark{position:absolute;right:10px;bottom:8px;width:65px;height:30px;opacity:.55}
+.portalIndex{display:grid;grid-template-columns:minmax(170px,1fr) minmax(0,2fr);align-items:center;gap:15px;border:1px solid #355268;border-radius:14px;padding:14px 18px;background:radial-gradient(ellipse at 80% 10%,#254b4d77,transparent 70%),#122030;margin-top:13px}
+.portalIndex h3{font:600 19px var(--serif);color:#f1e8d8;margin:3px 0}.portalIndex b{font-size:20px}.portalIndex b span{font-size:12px}.portalIndex svg{height:80px;width:100%}
+.portalItem .detailBtn{display:block;text-align:center}.portalItem .sellerPortrait{width:39px;height:39px}
+.portalNetworks{margin:13px 0 20px}.portalNetworks .networkButtons{grid-template-columns:repeat(3,minmax(0,1fr))}
+.portalChannels .detailBtn{display:block;text-align:center}
+.handlePreview{display:inline-flex;align-items:center;max-width:65%;overflow:hidden;font-size:12px;color:#c7e7dc;white-space:nowrap}
+.handlePreview .masked{display:inline-block;filter:blur(4px);color:var(--muted)}
+@media(max-width:650px){.portalIndex{grid-template-columns:1fr;gap:5px}.portalIndex svg{height:55px}}
+@media(max-width:500px){.portalNetworks .networkButtons{grid-template-columns:1fr}}
+.gamePage{padding-bottom:53px}
+.liveTicker{position:fixed;z-index:6;left:0;right:0;bottom:0;display:flex;align-items:center;height:49px;background:#101c2bee;backdrop-filter:blur(15px);border-top:1px solid #405369;box-shadow:0 -6px 22px #0004}
+.liveTickerLabel{height:100%;display:flex;align-items:center;gap:4px;padding:0 15px;border-right:1px solid var(--line);background:#152538;flex:none}
+.liveTickerLabel span,.liveTickerLabel small{display:block}.liveTickerLabel span{font-size:12px;font-weight:750;color:#e8d2a7}.liveTickerLabel small{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.liveTickerWindow{overflow:hidden;flex:1;min-width:0}.liveTickerTrack{display:flex;align-items:center;width:max-content;will-change:transform}
+.liveTrade{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:0 16px;border-right:1px solid var(--line);font-size:12px;color:var(--muted)}
+.liveTradeIcon{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;border:1px solid color-mix(in srgb,var(--trade) 50%,transparent);background:color-mix(in srgb,var(--trade) 13%,#101c2b);color:var(--trade)}
+.liveTradeIcon svg{width:17px;height:17px}.liveTrade b{color:var(--trade);font-size:10px}.liveTrade strong{color:#a7e6d2;font-size:13px}.liveWallet{font:11px Consolas,monospace;color:#b3c1d1}
+.liveTickerPause{flex:none;width:33px;height:30px;margin:0 9px;border:1px solid var(--line);border-radius:7px;background:#1b2b3e;color:var(--gold)}
+@media(max-width:550px){.liveTickerLabel{padding:0 6px}.liveTickerLabel .dot{display:none}.liveTrade{padding:0 9px;gap:5px}.liveTickerPause{margin:0 5px}}

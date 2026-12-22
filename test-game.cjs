@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const read=f=>fs.readFileSync(path.join(__dirname,'assets',f),'utf8');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const ctx={window:{},Float32Array,Math,Map};vm.createContext(ctx);
 for(const f of ['game-world.js','gameplay.js'])new vm.Script(read(f),{filename:f});
 vm.runInContext(read('game-world.js'),ctx);

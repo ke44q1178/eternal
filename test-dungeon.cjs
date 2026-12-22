@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx={window:{},Math,Float32Array,Map,Set};vm.createContext(ctx);
 for(const f of ['game-world.js','dungeon-scene.js'])
-  vm.runInContext(fs.readFileSync(__dirname+'/assets/'+f,'utf8'),ctx,{filename:f});
+  vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx,{filename:f});
 const d=ctx.window.ELDungeon,scene=d.build(),a=d.creatures(0),b=d.creatures(2);
 assert.ok(scene.length>100000&&scene.length%30===0);
 assert.ok(a.length>1000&&a.length%30===0&&b.length===a.length);

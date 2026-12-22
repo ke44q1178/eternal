@@ -1,6 +1,6 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const ctx={window:{},Math,Float32Array,Map,Set};vm.createContext(ctx);
-for(const f of ['game-world.js','boss-scene.js'])vm.runInContext(fs.readFileSync(__dirname+'/assets/'+f,'utf8'),ctx,{filename:f});
+for(const f of ['game-world.js','boss-scene.js'])vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx,{filename:f});
 const boss=ctx.window.ELBoss,arena=boss.build(),dragons=boss.dragonMesh();
 assert.equal(boss.shots.length,3);
 for(const m of [arena,dragons,...[0,1,2].map(i=>boss.actors(2,i,.4))])

@@ -4,7 +4,7 @@ Portal visual fictício multipágina, executado localmente.
 
 ## Abrir
 
-Abra `index.html` no navegador. Mantenha a pasta `assets` junto dos arquivos HTML.
+Abra `index.html` no navegador. Todos os estilos, scripts e demais arquivos ficam na pasta raiz do projeto.
 Nenhuma instalação ou conexão à internet é necessária.
 
 ## Páginas
@@ -53,9 +53,9 @@ progresso e a central de downloads simulados.
 
 ## Desenvolvimento
 
-Os estilos e scripts ficam em `assets`. Com Node.js, execute `node test.cjs`
+Os estilos e scripts ficam na raiz do projeto. Com Node.js, execute `node test.cjs`
 para verificar a lógica das páginas. `node prepare.cjs` recria os arquivos HTML.
 O arquivo `listings.json` contém os anúncios completos. A cópia
-`assets/listings.js` permite abrir o marketplace diretamente por arquivo local.
+`listings.js` permite abrir o marketplace diretamente por arquivo local.
 Execute `node generate-listings.cjs` para gerar novamente os anúncios e atualizar
 os horários em relação ao momento da geração.

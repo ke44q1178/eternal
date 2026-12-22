@@ -22,7 +22,7 @@ const ctx={window:{addEventListener(){}},document,Float32Array,Math,Map,Set,devi
   requestAnimationFrame:f=>frame=f,setTimeout:()=>1,clearTimeout(){}};
 vm.createContext(ctx);
 for(const f of ['game-world.js','dungeon-scene.js','city-scene.js','boss-scene.js','expedition.js','gameplay.js'])
-  vm.runInContext(fs.readFileSync(__dirname+'/assets/'+f,'utf8'),ctx,{filename:f});
+  vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx,{filename:f});
 assert.equal(get('#dungeonHUD').hidden,false);
 frame(16);assert.equal(draws,4);assert.equal(get('#dungeonName').textContent,'The Convergence Dragon');
 get('#dungeonPause').onclick();frame(32);assert.equal(draws,8);assert.equal(get('#dungeonName').textContent,'The Convergence Dragon');

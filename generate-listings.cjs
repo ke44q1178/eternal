@@ -2,7 +2,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=__dirname,ctx={window:{}};
 vm.createContext(ctx);
 for(const name of ['data.js','market-data.js'])
-  vm.runInContext(fs.readFileSync(path.join(root,'assets',name),'utf8'),ctx);
+  vm.runInContext(fs.readFileSync(path.join(root,name),'utf8'),ctx);
 const items=ctx.window.ELData.items;
 let seed=839271;
 function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -37,7 +37,7 @@ listings.sort((a,b)=>b.announcedAt.localeCompare(a.announcedAt));
 const json=JSON.stringify(listings,null,2);
 fs.writeFileSync(path.join(root,'listings.json'),json+'\n');
 // A local script copy also works when opening HTML directly with file://.
-fs.writeFileSync(path.join(root,'assets','listings.js'),'window.ELListings='+JSON.stringify(listings)+';\n');
+fs.writeFileSync(path.join(root,'listings.js'),'window.ELListings='+JSON.stringify(listings)+';\n');
 fs.writeFileSync(path.join(root,'players.json'),JSON.stringify(players,null,2)+'\n');
-fs.writeFileSync(path.join(root,'assets','players.js'),'window.ELPlayers='+JSON.stringify(players)+';\n');
-console.log('Gerados '+listings.length+' anúncios em listings.json e assets/listings.js.');
+fs.writeFileSync(path.join(root,'players.js'),'window.ELPlayers='+JSON.stringify(players)+';\n');
+console.log('Gerados '+listings.length+' anúncios em listings.json e listings.js.');

@@ -8,7 +8,7 @@ function node(s){
 const ctx={window:{},document:{querySelector:node}};
 vm.createContext(ctx);
 for(const f of ['data.js','market-data.js','market-art.js','players.js','player-portraits.js','listings.js','channels.js','game-portal.js'])
-  vm.runInContext(fs.readFileSync(__dirname+'/assets/'+f,'utf8'),ctx,{filename:f});
+  vm.runInContext(fs.readFileSync(__dirname+'/'+f,'utf8'),ctx,{filename:f});
 assert.ok(node('#gameEconomy').innerHTML.includes('Featured economy'));
 assert.ok(node('#gameEconomy').innerHTML.includes('Reference parity'));
 assert.ok(node('#gamePortal').innerHTML.includes('Social channels'));

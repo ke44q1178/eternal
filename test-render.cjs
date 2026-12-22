@@ -1,5 +1,5 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
-const read=f=>fs.readFileSync(path.join(__dirname,'assets',f),'utf8');
+const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 let draws=0,nextFrame;
 const gl=new Proxy({}, {get(t,k){
   if(k==='drawArrays')return ()=>draws++;

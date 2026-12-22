@@ -14,7 +14,7 @@ const document={hidden:false,querySelector:s=>nodes[s]||null,
 const ctx={window:{ELData:{networks:[{id:'ETH',color:'#abc',svg:'<path/>'}]},
   ELListings:[{id:'EL-L1',network:'ETH',sellerWallet:'EL-ABCD…1234',priceET:42}]},
   document,Math,setInterval:f=>interval=f,requestAnimationFrame:f=>{raf=f;return 1},cancelAnimationFrame(){}};
-vm.runInNewContext(fs.readFileSync(__dirname+'/assets/market-live.js','utf8'),ctx);
+vm.runInNewContext(fs.readFileSync(__dirname+'/market-live.js','utf8'),ctx);
 assert.ok(track.innerHTML.includes('…1234'));assert.ok(track.innerHTML.includes('42.00 ÉT'));
 interval();assert.ok(value.textContent.includes('B ÉT'));assert.ok(line.attrs.d);
 raf(16);assert.ok(track.style.transform.includes('translate3d'));
